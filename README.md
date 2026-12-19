@@ -1,2 +1,11 @@
-# ai-toolchain-devbots-sandbox
-Private smoke-test sandbox for AI Toolchain GitHub Apps
+# ai-toolchain_sandbox
+
+Публичный тестовый репозиторий для проверки GitHub Apps проекта
+[ai-toolchain](https://github.com/saksonovdev/ai-toolchain).
+
+Здесь проверяем создание задач и pull request, независимое ревью
+и слияние изменений. Используйте только вымышленные данные.
+Не публикуйте ключи, токены и локальные настройки.
+
+При каждом push и при изменениях в pull request запускается `sandbox-ci`.
+Он проверяет заголовок и описание в README, а также разметку Markdown.

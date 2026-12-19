@@ -1,0 +1,41 @@
+---
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Проверить название и описание в README
+        shell: bash
+        run: |
+          test -f README.md
+          test ! -L README.md
+          test "$(head -n 1 README.md)" = '# ai-toolchain_sandbox'
+          grep -Eq '^[^#[:space:]]' <(tail -n +2 README.md)
+
+      - name: Проверить Markdown
+        shell: bash
+        run: |
+          # Не загружать конфигурацию линтера и плагины из pull request.
+          docs=$(mktemp -d)
+          git ls-files -z -- '*.md' | while IFS= read -r -d '' file; do
+            test -f "$file"
+            test ! -L "$file"
+            mkdir -p "$(dirname "$docs/$file")"
+            cp "./$file" "$docs/$file"
+          done
+          cd "$docs" || exit 1
+          npx --yes --ignore-scripts markdownlint-cli2@0.18.1 '**/*.md'
