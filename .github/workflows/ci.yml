@@ -1,5 +1,5 @@
 ---
-name: CI
+name: ci
 
 "on":
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  sandbox-ci:
+  lint:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
